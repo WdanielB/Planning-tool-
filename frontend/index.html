@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planning · Barandas</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Barra superior: línea de tiempo + contadores -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">PLANNING · BARANDAS</div>
+      <div class="filtro">
+        <label for="filtro-codigo">Código</label>
+        <select id="filtro-codigo"><option value="">Todos</option></select>
+      </div>
+      <div class="contadores">
+        <div class="contador">
+          <span class="c-label">Estimado</span>
+          <span class="c-valor" id="c-estimado">—</span>
+        </div>
+        <div class="contador">
+          <span class="c-label">Real</span>
+          <span class="c-valor" id="c-real">—</span>
+        </div>
+        <div class="contador">
+          <span class="c-label">Retraso</span>
+          <span class="c-valor" id="c-retraso">—</span>
+        </div>
+        <div class="contador">
+          <span class="c-label">Órdenes</span>
+          <span class="c-valor" id="c-ordenes">—</span>
+        </div>
+      </div>
+    </div>
+    <!-- Línea de tiempo de procesos -->
+    <div class="timeline" id="timeline"></div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="cortado">Cortado</button>
+    <button class="tab" data-tab="kanban">Kanban</button>
+    <button class="tab" data-tab="gantt">Gantt</button>
+    <button class="tab" data-tab="database">Base de datos</button>
+  </nav>
+
+  <main>
+    <section id="tab-dashboard" class="tab-panel active"></section>
+    <section id="tab-cortado" class="tab-panel"></section>
+    <section id="tab-kanban" class="tab-panel"></section>
+    <section id="tab-gantt" class="tab-panel"></section>
+    <section id="tab-database" class="tab-panel"></section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/cortado.js"></script>
+  <script src="/js/kanban.js"></script>
+  <script src="/js/gantt.js"></script>
+  <script src="/js/database.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

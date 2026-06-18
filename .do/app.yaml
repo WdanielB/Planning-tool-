@@ -1,0 +1,33 @@
+# Especificación de la app para DigitalOcean App Platform.
+# Un único servicio web Python: FastAPI sirve la API (/api/...) y el frontend
+# estático (/). La base de datos vive en Supabase (Postgres) vía DATABASE_URL.
+#
+# Para crear la app desde la CLI de DigitalOcean (doctl):
+#   doctl apps create --spec .do/app.yaml
+# O bien desde el panel: Apps -> Create -> conectar el repo de GitHub
+# (DigitalOcean detecta el Procfile y requirements.txt automáticamente).
+name: planning-tool
+region: nyc
+services:
+  - name: web
+    github:
+      repo: WdanielB/Planning-tool-
+      branch: main
+      deploy_on_push: true
+    environment_slug: python
+    # Si se elimina el Procfile, este comando es el que arranca la app:
+    run_command: uvicorn backend.main:app --host 0.0.0.0 --port ${PORT}
+    instance_size_slug: basic-xxs
+    instance_count: 1
+    http_port: 8080
+    routes:
+      - path: /
+    health_check:
+      http_path: /
+    envs:
+      # Pega la cadena de conexión de Supabase en el panel (marcar como SECRET).
+      # Dashboard de Supabase -> Connect -> Session pooler (IPv4 recomendado).
+      - key: DATABASE_URL
+        scope: RUN_TIME
+        type: SECRET
+        value: "PEGAR_CADENA_DE_CONEXION_SUPABASE"
