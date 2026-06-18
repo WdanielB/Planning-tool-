@@ -44,6 +44,7 @@ const App = {
     if (this.activeTab === "cortado") return Cortado.render(document.getElementById("tab-cortado"));
     if (this.activeTab === "kanban") return Kanban.render(document.getElementById("tab-kanban"));
     if (this.activeTab === "gantt") return Gantt.render(document.getElementById("tab-gantt"));
+    if (this.activeTab === "codigos") return Codigos.render(document.getElementById("tab-codigos"));
     if (this.activeTab === "database") return Database.render(document.getElementById("tab-database"));
   },
 
@@ -125,7 +126,7 @@ setInterval(() => {
 // Refresco periódico suave (recoge tiempos del servidor).
 // En la pestaña Cortado no se re-renderiza para no perder el avance manual;
 // sus acciones ya actualizan el resumen en vivo.
-setInterval(() => { if (App.activeTab !== "cortado") App.refresh(); }, 15000);
+setInterval(() => { if (App.activeTab !== "cortado" && App.activeTab !== "codigos") App.refresh(); }, 15000);
 
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".tab").forEach((t) =>

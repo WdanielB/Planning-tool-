@@ -38,6 +38,22 @@ const API = {
   // Métricas
   metricas: (codigo) => API._req("GET", "/api/metricas" + (codigo ? `?codigo=${encodeURIComponent(codigo)}` : "")),
 
+  // Códigos (catálogo de barandas con medidas y tiempo)
+  codigos: () => API._req("GET", "/api/codigos"),
+  guardarCodigos: (payload) => API._req("POST", "/api/codigos/guardar", payload),
+  async importarCodigos(file, reemplazar) {
+    const fd = new FormData();
+    fd.append("archivo", file);
+    fd.append("reemplazar", reemplazar ? "true" : "false");
+    const res = await fetch("/api/codigos/importar", { method: "POST", body: fd });
+    if (!res.ok) {
+      let msg = res.statusText;
+      try { msg = (await res.json()).detail || msg; } catch (_) {}
+      throw new Error(msg);
+    }
+    return res.json();
+  },
+
   // Cortado
   cfgGet: () => API._req("GET", "/api/cortes/config"),
   cfgSet: (d) => API._req("PUT", "/api/cortes/config", d),

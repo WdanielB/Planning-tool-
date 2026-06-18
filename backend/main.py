@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from .db import init_db
-from .routers import cortes, metricas, modelos, ordenes, procesos
+from .routers import codigos, cortes, metricas, modelos, ordenes, procesos
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
@@ -17,6 +17,7 @@ app.include_router(modelos.router)
 app.include_router(ordenes.router)
 app.include_router(metricas.router)
 app.include_router(cortes.router)
+app.include_router(codigos.router)
 
 
 @app.on_event("startup")

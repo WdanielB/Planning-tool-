@@ -39,6 +39,19 @@ class MinutosManual(BaseModel):
     minutos_reales: float = Field(ge=0)
 
 
+# ---- Códigos (catálogo de barandas con medidas y tiempo) ----
+class CodigoRow(BaseModel):
+    id: Optional[int] = None
+    codigo: str = ""
+    longitud_mm: int = 0
+    cantidad: int = 1
+
+
+class CodigosGuardar(BaseModel):
+    rows: list[CodigoRow] = []
+    eliminar: list[int] = []
+
+
 # ---- Cortado / plan de corte ----
 class ConfigIn(BaseModel):
     minutos_por_corte: Optional[float] = Field(default=None, gt=0)

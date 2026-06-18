@@ -229,6 +229,13 @@ td.num, th.num { text-align: right; font-family: var(--mono); }
 .kcard.running { border-left: 3px solid var(--amarillo); }
 .cron-live { font-family: var(--mono); color: var(--amarillo); font-weight: 600; }
 
+/* ---- Códigos: tabla editable ---- */
+.codigos-tabla td { padding: 3px 6px; }
+.codigos-tabla input { padding: 3px 6px; }
+.codigos-tabla input[type="number"] { width: 90px; text-align: right; }
+.codigos-tabla tfoot td { background: #fafbfb; font-family: var(--mono); }
+.card > h2 .muted { font-size: 11px; }
+
 .row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
 .spacer { flex: 1; }
 .empty { color: var(--muted); font-style: italic; padding: 8px; }
